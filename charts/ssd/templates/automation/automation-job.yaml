@@ -2,8 +2,18 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: setup-job
+  {{- with (.Values.setupJob).annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 spec:
   template:
+    {{- if (.Values.setupJob).checksumAnnotations }}
+    metadata:
+      annotations:
+        checksum/schema: {{ include (print $.Template.BasePath "/dgraph/schema-cm.yaml") . | sha256sum }}
+        checksum/setup: {{ include (print $.Template.BasePath "/automation/setup-cm.yaml") . | sha256sum }}
+    {{- end }}
     spec:
       containers:
       - args:

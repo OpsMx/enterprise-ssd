@@ -31,6 +31,10 @@ spec:
       containers:
       - image: {{ template "zap.image" . }}
         name: zap
+        {{- if .Values.zap.command }}
+        command:
+        {{- toYaml .Values.zap.command | nindent 10 }}
+        {{- else }}
         command:
           - /zap/zap.sh
           - '-daemon'
@@ -58,7 +62,11 @@ spec:
           - insights
           - '-addonuninstall'
           - domxss
+        {{- end }}
         env:
+        {{- with .Values.zap.extraEnv }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
         - name: ZAP_API_ADDRESSES
           value: '*'
         ports:

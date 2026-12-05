@@ -118,6 +118,9 @@ spec:
                 key: oauth-private-key
                 name: oauth-bridge-client-secrets
                 optional: true
+          {{- with .Values.supplychainapi.extraEnv }}
+          {{- toYaml . | nindent 10 }}
+          {{- end }}
           envFrom:
           - configMapRef:
               name: ssd-proxy-certs
@@ -198,7 +201,7 @@ spec:
       {{- end }}
 
         - name: gotenberg
-          image: gotenberg/gotenberg:8.36.0-chromium
+          image: {{ .Values.supplychainapi.gotenbergImage | default "gotenberg/gotenberg:8.36.0-chromium" }}
           command: ["gotenberg"]
           args: ["--api-port=3000"]
           ports:

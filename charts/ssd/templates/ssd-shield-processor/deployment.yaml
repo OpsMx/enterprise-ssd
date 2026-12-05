@@ -36,7 +36,10 @@ spec:
             value: info
           - name: PROCESSOR_LOG_FORMAT
             value: json
-          {{- if .Values.dgraph.HA.enabled }}
+          {{- if .Values.shieldprocessor.dgraphEndpoint }}
+          - name: DGRAPH_ENDPOINT
+            value: {{ .Values.shieldprocessor.dgraphEndpoint | quote }}
+          {{- else if .Values.dgraph.HA.enabled }}
           - name: DGRAPH_ENDPOINT
             value: http://dgraph-alpha-public:8080/graphql
           {{- else }}

@@ -22,7 +22,7 @@ chart: "{{ .Chart.Name }}-{{ .Chart.Version }}"
 Return the proper UI image name
 */}}
 {{- define "ui.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.ui.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.ui.image.repository -}}
 {{- $tag := .Values.ui.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -32,7 +32,7 @@ Return the proper UI image name
 Return the proper SSD-DB image name
 */}}
 {{- define "db.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.db.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.db.image.repository -}}
 {{- $tag := .Values.db.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -42,7 +42,7 @@ Return the proper SSD-DB image name
 Return the proper Tool Chain Image
 */}}
 {{- define "toolchain.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.toolchain.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.toolchain.image.repository -}}
 {{- $tag := .Values.toolchain.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -52,7 +52,7 @@ Return the proper Tool Chain Image
 Return the proper Supplychain-api Image
 */}}
 {{- define "supplychainapi.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.supplychainapi.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.supplychainapi.image.repository -}}
 {{- $tag := .Values.supplychainapi.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -62,7 +62,7 @@ Return the proper Supplychain-api Image
  Return the proper Supplychain-preprocessor Image
 */}}
  {{- define "supplychainpreprocessor.image" -}}
- {{- $registryName := .Values.imageCredentials.registry -}}
+ {{- $registryName := (.Values.supplychainpreprocessor.image.registry | default .Values.imageCredentials.registry) -}}
  {{- $repositoryName := .Values.supplychainpreprocessor.image.repository -}}
  {{- $tag := .Values.supplychainpreprocessor.image.tag | toString -}}
  {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -72,7 +72,7 @@ Return the proper Supplychain-api Image
  Return the proper ssd-opa Image
 */}}
  {{- define "ssdopa.image" -}}
- {{- $registryName := .Values.imageCredentials.registry -}}
+ {{- $registryName := (.Values.ssdopa.image.registry | default .Values.imageCredentials.registry) -}}
  {{- $repositoryName := .Values.ssdopa.image.repository -}}
  {{- $tag := .Values.ssdopa.image.tag | toString -}}
  {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -82,7 +82,7 @@ Return the proper Supplychain-api Image
  Return the proper ssd-gate Image
 */}}
  {{- define "ssdgate.image" -}}
- {{- $registryName := .Values.imageCredentials.registry -}}
+ {{- $registryName := (.Values.ssdgate.image.registry | default .Values.imageCredentials.registry) -}}
  {{- $repositoryName := .Values.ssdgate.image.repository -}}
  {{- $tag := .Values.ssdgate.image.tag | toString -}}
  {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -92,7 +92,7 @@ Return the proper Supplychain-api Image
  Return the proper dgraph Image
 */}}
  {{- define "dgraph.image" -}}
- {{- $registryName := .Values.imageCredentials.registry -}}
+ {{- $registryName := (.Values.dgraph.image.registry | default .Values.imageCredentials.registry) -}}
  {{- $repositoryName := .Values.dgraph.image.repository -}}
  {{- $tag := .Values.dgraph.image.tag | toString -}}
  {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -102,7 +102,7 @@ Return the proper Supplychain-api Image
  Return the proper ratel Image
 */}}
  {{- define "ratel.image" -}}
- {{- $registryName := .Values.imageCredentials.registry -}}
+ {{- $registryName := (.Values.ratel.image.registry | default .Values.imageCredentials.registry) -}}
  {{- $repositoryName := .Values.ratel.image.repository -}}
  {{- $tag := .Values.ratel.image.tag | toString -}}
  {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -113,7 +113,7 @@ Return the proper Supplychain-api Image
  Return the proper Token-Machine Image
 */}}
  {{- define "tokenmachine.image" -}}
- {{- $registryName := .Values.imageCredentials.registry -}}
+ {{- $registryName := (.Values.tokenmachine.image.registry | default .Values.imageCredentials.registry) -}}
  {{- $repositoryName := .Values.tokenmachine.image.repository -}}
  {{- $tag := .Values.tokenmachine.image.tag | toString -}}
  {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -123,7 +123,7 @@ Return the proper Supplychain-api Image
  Return the proper Curl Image
 */}}
  {{- define "curl.image" -}}
- {{- $registryName := .Values.imageCredentials.registry -}}
+ {{- $registryName := (.Values.curl.image.registry | default .Values.imageCredentials.registry) -}}
  {{- $repositoryName := .Values.curl.image.repository -}}
  {{- $tag := .Values.curl.image.tag | toString -}}
  {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -133,7 +133,7 @@ Return the proper Supplychain-api Image
 Return the proper Mobsf image name
 */}}
 {{- define "mobsf.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.mobsf.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.mobsf.image.repository -}}
 {{- $tag := .Values.mobsf.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -143,7 +143,7 @@ Return the proper Mobsf image name
 Return the proper ZAP image name
 */}}
 {{- define "zap.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.zap.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.zap.image.repository -}}
 {{- $tag := .Values.zap.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -182,7 +182,7 @@ Redis base URL for Spinnaker
 Return the proper OTEL image name
 */}}
 {{- define "otel.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.otel.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.otel.image.repository -}}
 {{- $tag := .Values.otel.image.tag | toString -}}
 {{- printf "%s:%s" $repositoryName $tag -}}
@@ -192,7 +192,7 @@ Return the proper OTEL image name
 Return the proper Snyk Monitor image name
 */}}
 {{- define "snykmonitor.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.snykmonitor.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.snykmonitor.image.repository -}}
 {{- $tag := .Values.snykmonitor.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -229,7 +229,7 @@ Adding the New container to all Services
 Return the proper Source Scan Image
 */}}
 {{- define "sourcescan.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.sourcescan.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.sourcescan.image.repository -}}
 {{- $tag := .Values.sourcescan.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -239,7 +239,7 @@ Return the proper Source Scan Image
  Return the proper k8s-decoder Image
 */}}
  {{- define "k8sdecoder.image" -}}
- {{- $registryName := .Values.imageCredentials.registry -}}
+ {{- $registryName := (.Values.k8sdecoder.image.registry | default .Values.imageCredentials.registry) -}}
  {{- $repositoryName := .Values.k8sdecoder.image.repository -}}
  {{- $tag := .Values.k8sdecoder.image.tag | toString -}}
  {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -249,7 +249,7 @@ Return the proper Source Scan Image
 Return the proper kubescape-service image name
 */}}
 {{- define "kubescape.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.kubescape.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.kubescape.image.repository -}}
 {{- $tag := .Values.kubescape.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -259,7 +259,7 @@ Return the proper kubescape-service image name
 Return the proper opsmx-custom-binaries image name
 */}}
 {{- define "opsmxcustombinaries.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.opsmxcustombinaries.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.opsmxcustombinaries.image.repository -}}
 {{- $tag := .Values.opsmxcustombinaries.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -269,7 +269,7 @@ Return the proper opsmx-custom-binaries image name
 Return the proper kubernetes-detector image name
 */}}
 {{- define "kubedetector.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.kubedetector.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.kubedetector.image.repository -}}
 {{- $tag := .Values.kubedetector.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -279,7 +279,7 @@ Return the proper kubernetes-detector image name
 Return the proper Project Monitor Image
 */}}
 {{- define "projectmonitor.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.projectmonitor.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.projectmonitor.image.repository -}}
 {{- $tag := .Values.projectmonitor.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -289,7 +289,7 @@ Return the proper Project Monitor Image
 Return the proper SSD Reschduler Image
 */}}
 {{- define "ssdrescheduler.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.ssdrescheduler.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.ssdrescheduler.image.repository -}}
 {{- $tag := .Values.ssdrescheduler.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -299,7 +299,7 @@ Return the proper SSD Reschduler Image
 Return the proper Artifact Scan Image
 */}}
 {{- define "artifactscan.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.artifactscan.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.artifactscan.image.repository -}}
 {{- $tag := .Values.artifactscan.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -334,7 +334,7 @@ Return the proper S3 details
 Return the proper InitContainer Images
 */}}
 {{- define "initcontainer.images" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.initContainer.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.initContainer.image.repository -}}
 {{- $tag := .Values.initContainer.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -345,7 +345,7 @@ Return the proper InitContainer Images
 Return the proper Rabbitmq Images
 */}}
 {{- define "rabbitmq.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.rabbitmq.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.rabbitmq.image.repository -}}
 {{- $tag := .Values.rabbitmq.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -355,7 +355,7 @@ Return the proper Rabbitmq Images
 Return the proper Rabbitmq Images
 */}}
 {{- define "ssdauditservice.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.ssdauditservice.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.ssdauditservice.image.repository -}}
 {{- $tag := .Values.ssdauditservice.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -365,7 +365,7 @@ Return the proper Rabbitmq Images
 Return the proper License Generator Images
 */}}
 {{- define "licensegenerator.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.licensegenerator.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.licensegenerator.image.repository -}}
 {{- $tag := .Values.licensegenerator.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -375,7 +375,7 @@ Return the proper License Generator Images
 Return the proper DLVS Images
 */}}
 {{- define "dlvs.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.dlvs.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.dlvs.image.repository -}}
 {{- $tag := .Values.dlvs.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -385,7 +385,7 @@ Return the proper DLVS Images
 Return the proper Aishield Images
 */}}
 {{- define "aishield.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.aishield.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.aishield.image.repository -}}
 {{- $tag := .Values.aishield.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -395,7 +395,7 @@ Return the proper Aishield Images
 Return the proper SSD Notification Service Image
 */}}
 {{- define "ssdnotificationservice.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.ssdnotificationservice.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.ssdnotificationservice.image.repository -}}
 {{- $tag := .Values.ssdnotificationservice.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -405,7 +405,7 @@ Return the proper SSD Notification Service Image
 Return the proper AI Remediation Image
 */}}
 {{- define "airemediation.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.airemediation.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.airemediation.image.repository -}}
 {{- $tag := .Values.airemediation.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -415,7 +415,7 @@ Return the proper AI Remediation Image
 Return the proper PRISM IAC Image
 */}}
 {{- define "prismiac.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.prismiac.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.prismiac.image.repository -}}
 {{- $tag := .Values.prismiac.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -425,7 +425,7 @@ Return the proper PRISM IAC Image
 Return the proper PENTESTGPT WRAPPER Image
 */}}
 {{- define "pentestgpt.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.pentestgpt.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.pentestgpt.image.repository -}}
 {{- $tag := .Values.pentestgpt.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -435,7 +435,7 @@ Return the proper PENTESTGPT WRAPPER Image
 Return the proper CHECKMARX WRAPPER Image
 */}}
 {{- define "checkmarx.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.checkmarx.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.checkmarx.image.repository -}}
 {{- $tag := .Values.checkmarx.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -445,7 +445,7 @@ Return the proper CHECKMARX WRAPPER Image
 Return the proper AIBOM WRAPPER Image
 */}}
 {{- define "aibom.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.aibom.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.aibom.image.repository -}}
 {{- $tag := .Values.aibom.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -455,7 +455,7 @@ Return the proper AIBOM WRAPPER Image
 Return the proper OPSMX ASSISTANT Image
 */}}
 {{- define "opsmxassistant.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.opsmxassistant.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.opsmxassistant.image.repository -}}
 {{- $tag := .Values.opsmxassistant.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -464,7 +464,7 @@ Return the proper OPSMX ASSISTANT Image
 Return the proper MCP SERVER Image
 */}}
 {{- define "mcpserver.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.mcpserver.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.mcpserver.image.repository -}}
 {{- $tag := .Values.mcpserver.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -473,7 +473,7 @@ Return the proper MCP SERVER Image
 Return the proper HBOM Image
 */}}
 {{- define "hbom.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.hbom.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.hbom.image.repository -}}
 {{- $tag := .Values.hbom.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -482,7 +482,7 @@ Return the proper HBOM Image
 Return the proper SHEID PROCESSOR Image
 */}}
 {{- define "shieldprocessor.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.shieldprocessor.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.shieldprocessor.image.repository -}}
 {{- $tag := .Values.shieldprocessor.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}
@@ -491,7 +491,7 @@ Return the proper SHEID PROCESSOR Image
 Return the proper SHIELD GATEWAY Image
 */}}
 {{- define "shieldgateway.image" -}}
-{{- $registryName := .Values.imageCredentials.registry -}}
+{{- $registryName := (.Values.shieldgateway.image.registry | default .Values.imageCredentials.registry) -}}
 {{- $repositoryName := .Values.shieldgateway.image.repository -}}
 {{- $tag := .Values.shieldgateway.image.tag | toString -}}
 {{- printf "%s/%s:%s" $registryName $repositoryName $tag -}}

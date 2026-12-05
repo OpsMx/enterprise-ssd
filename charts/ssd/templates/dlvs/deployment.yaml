@@ -30,10 +30,6 @@ spec:
           ports:
             - containerPort: 5000
               protocol: TCP
-      volumes:
-        - name: hf-cache
-          persistentVolumeClaim:
-            claimName: dlvs-hf-cache
           volumeMounts:
             - name: hf-cache
               mountPath: /home/dlvs/.cache
@@ -41,8 +37,12 @@ spec:
           resources:
       {{- toYaml . | nindent 12 }}
       {{- end }}
-          securityContext:
-{{ toYaml (default (dict "fsGroup" 10111) .Values.dlvs.securityContext) | indent 12 }}
+      securityContext:
+{{ toYaml (default (dict "fsGroup" 10111) .Values.dlvs.securityContext) | indent 8 }}
+      volumes:
+        - name: hf-cache
+          persistentVolumeClaim:
+            claimName: dlvs-hf-cache
       {{- if .Values.imagePullSecret }}
       imagePullSecrets:
       - name: {{ .Values.imagePullSecret }}

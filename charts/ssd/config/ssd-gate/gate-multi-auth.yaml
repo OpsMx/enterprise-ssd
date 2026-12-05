@@ -20,11 +20,22 @@ audit:
 token_expiry_hours: {{ .Values.ssdgate.uiteamtokenexpiry }}
 admin_groups:
 {{- toYaml .Values.ssdgate.admin_groups |nindent 0 }}
+{{- with .Values.ssdgate.saas_config }}
+saas_config:
+{{- toYaml . | nindent 2 }}
+{{- end }}
+{{- with .Values.ssdgate.backend_security }}
+backend_security:
+{{- toYaml . | nindent 2 }}
+{{- end }}
 
 auth_configs:
   - type: "poclogin"
     name: "admin"
     display_name: "OpsMx Login"
+{{- with .Values.ssdgate.extraAuthConfigs }}
+{{- toYaml . | nindent 2 }}
+{{- end }}
 {{- if eq .Values.ssdgate.auth_type "saml"}}
   - type: "saml"
     name: "Saml-login"

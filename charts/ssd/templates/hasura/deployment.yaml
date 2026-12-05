@@ -54,7 +54,7 @@ spec:
           name: db-init-scripts
       containers:
       - name: hasura
-        image: hasura/graphql-engine:v2.48.5
+        image: {{ .Values.hasura.engineImage | default "hasura/graphql-engine:v2.48.5" }}
         ports:
         - containerPort: 8080
           name: http
@@ -185,14 +185,14 @@ spec:
         volumeMounts:
         - mountPath: /app/ssd-public-keys
           name: ssd-public-keys
-      {{- with .Values.hasura.resources }}
-          resources:
-      {{ toYaml . | nindent 12 }}
-      {{- end }}
-          securityContext:
-      {{- if .Values.hasura.securityContext }}
-      {{ toYaml .Values.hasura.securityContext | nindent 12 }}
-      {{- end }}
+        {{- with .Values.hasura.resources }}
+        resources:
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
+        {{- with .Values.hasura.securityContext }}
+        securityContext:
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
       volumes:
         - name: ssd-public-keys
           configMap:

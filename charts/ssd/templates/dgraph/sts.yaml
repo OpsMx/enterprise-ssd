@@ -403,7 +403,10 @@ spec:
             else
               echo "Skipping dgraph data import due to ENABLE_IMPORT variable set to \"false\""
             fi
-            dgraph alpha --my=$(hostname -f):7080 --zero dgraph-0.dgraph.${POD_NAMESPACE}.svc.cluster.local:5080 --security "whitelist=0.0.0.0/0"
+            {{- with .Values.dgraph.alphaPreStart }}
+            {{- . | nindent 12 }}
+            {{- end }}
+            dgraph alpha --my=$(hostname -f):7080 --zero dgraph-0.dgraph.${POD_NAMESPACE}.svc.cluster.local:5080 --security "whitelist=0.0.0.0/0"{{ with .Values.dgraph.alphaExtraArgs }} {{ . }}{{ end }}
       terminationGracePeriodSeconds: 60
       volumes:
       - name: datadir

@@ -15,7 +15,7 @@ GRAPHQL_DEFAULT_ORG: "{{ .Values.organisationname }}"
 GRAPHQL_DEFAULT_TEAM: "{{ .Values.defaultteam }}"
 # --- Per-environment: the hostname agents dial. Needs DNS + a gRPC ingress
 # with ssl-passthrough.
-GATEWAY_EXTERNAL_GRPC_ENDPOINT: "{{ .Values.global.ssdUI.ingress }}:443"
+GATEWAY_EXTERNAL_GRPC_ENDPOINT: "{{ (.Values.global.shieldGateway).host | default "SSD-SHIELD.REPLACE.THIS.WITH.YOURCOMPANY.COM" }}:443"
 
 # --- ssd-opa
 OPA_ENABLED: "true"
