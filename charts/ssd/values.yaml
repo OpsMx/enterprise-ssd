@@ -230,6 +230,11 @@ db:
     tag: "2025-04-00"
     pullPolicy: IfNotPresent
 
+  ## Postgres max_connections. Temporal alone keeps ~90 pooled connections open (frontend,
+  ## history, matching and worker each open several pools), so the Postgres default of 100
+  ## leaves the temporal worker crash-looping with "too many clients already". Empty = image default.
+  maxConnections: 300
+
   annotations: {}
 
   serviceAnnotations: {}

@@ -36,6 +36,9 @@ spec:
       - image: {{ template "db.image" . }}
         imagePullPolicy: {{ .Values.db.image.pullPolicy }}
         name: ssd-db
+        {{- with .Values.db.maxConnections }}
+        args: ["-c", "max_connections={{ . }}"]
+        {{- end }}
         ports:
         - containerPort: 5432
           protocol: TCP
