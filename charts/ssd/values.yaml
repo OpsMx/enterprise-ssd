@@ -769,6 +769,17 @@ minio:
     rootPasswordSecretKey: "password"
     usePasswordFiles: false
   defaultBuckets: "ssd-temporal"
+  # Start the server explicitly. Images built from upstream MinIO (entrypoint /usr/bin/minio,
+  # default command "server /data") otherwise serve /data, which is not the mounted volume and
+  # not writable, and exit with "file access denied". The Bitnami image's entrypoint accepts the
+  # same arguments ("server ..." is run as "minio server ...").
+  args:
+    - server
+    - /bitnami/minio/data
+    - --address=:9000
+    - --console-address=:9001
+  # With these args the Bitnami setup script, which creates defaultBuckets, does not run (and
+  # upstream images never run it). templates/minio/bucket-job.yaml creates the buckets instead.
   nodeSelector: {}
   affinity: {}
   tolerations: []
