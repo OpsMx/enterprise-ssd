@@ -1085,6 +1085,10 @@ redis:
   #      enabled: false
 #########################################################################
 temporal:
+  # Temporal 1.32+ server config (ConfigMap <release>-temporal-config-sprig); see
+  # templates/temporal/config-sprig-configmap.yaml for the subchart settings that mount it.
+  sprigConfig:
+    enabled: false
   server:
     image:
       repository: quay.io/opsmxpublic/temporal-server

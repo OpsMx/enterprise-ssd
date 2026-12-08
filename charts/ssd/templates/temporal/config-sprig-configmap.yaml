@@ -1,0 +1,26 @@
+{{- /*
+Server config file for Temporal 1.32 and later, which read a sprig-templated config instead of the
+dockerize template that the temporal 0.63.0 subchart generates. Enable temporal.sprigConfig.enabled
+together with a 1.32+ temporal.server.image, and mount it through the subchart values:
+  temporal.server.additionalEnv:          TEMPORAL_SERVER_CONFIG_FILE_PATH=/etc/temporal/config/config.yaml
+  temporal.server.additionalVolumes:      configMap <release>-temporal-config-sprig
+  temporal.server.additionalVolumeMounts: /etc/temporal/config/config.yaml (subPath config.yaml)
+Connection limits come from temporal.server.config.persistence.<store>.sql.maxConns.
+The file itself is copied as-is apart from the placeholders: its {{ }} expressions are for Temporal.
+*/}}
+{{- if (.Values.temporal.sprigConfig).enabled }}
+{{- $persistence := .Values.temporal.server.config.persistence }}
+{{- $defaultConns := ((($persistence.default).sql).maxConns) | default 20 }}
+{{- $visibilityConns := ((($persistence.visibility).sql).maxConns) | default 20 }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-temporal-config-sprig
+  labels:
+    app: ssd
+{{ include "ssd.standard-labels" . | indent 4 }}
+    component: temporal
+data:
+  config.yaml: |
+{{ .Files.Get "config/temporal/config-sprig.yaml" | replace "__RELEASE__" .Release.Name | replace "__DEFAULT_MAX_CONNS__" (toString $defaultConns) | replace "__VISIBILITY_MAX_CONNS__" (toString $visibilityConns) | indent 4 }}
+{{- end }}
