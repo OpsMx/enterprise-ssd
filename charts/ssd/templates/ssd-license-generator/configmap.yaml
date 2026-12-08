@@ -8,3 +8,16 @@ metadata:
     component: license-generator
 data:
 {{ (tpl (.Files.Glob "config/ssd-license-generator/config.yaml").AsConfig . ) | indent 2 }}
+---
+# Report templates mounted at /app/templates. The files contain Go template syntax that the
+# license generator fills in, so they are copied as-is (no tpl).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ssd-license-generator-templates
+  labels:
+    app: ssd
+{{ include "ssd.standard-labels" . | indent 4 }}
+    component: license-generator
+data:
+{{ (.Files.Glob "config/ssd-license-generator/*.tmpl").AsConfig | indent 2 }}
