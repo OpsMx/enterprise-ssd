@@ -782,9 +782,16 @@ minio:
   enabled: true
   mode: standalone
   image:
-    registry: quay.io
-    repository: opsmxpublic/minio
-    tag: 2025.4.22-debian-12-r1
+    registry: docker.io
+    repository: opsmx11/minio
+    tag: 2026-12-00
+  # This image runs /usr/bin/minio directly (no Bitnami scripts), so the arguments are given here.
+  # The bucket in defaultBuckets is created by templates/minio-bucket-job.yaml.
+  args:
+    - server
+    - /bitnami/minio/data
+    - --address=:9000
+    - --console-address=:9001
   clientImage:
     registry: docker.io
     repository: bitnami/minio-client
