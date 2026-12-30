@@ -22,6 +22,9 @@ spec:
         {{ toYaml .Values.ssdnotificationservice.annotations | nindent 8 }}
 {{- end }}
     spec:
+      {{- if and (not .Values.minio.enabled) .Values.toolchain.iamrole }}
+      serviceAccountName: ssd-storage-sa
+      {{- end }}
       containers:
         - name: ssd-shield-processor
           image: {{ template "shieldprocessor.image" . }}
@@ -49,7 +52,9 @@ spec:
           - name: MINIO_ENDPOINT
             value: http://{{ .Release.Name }}-minio:9000
           - name: MINIO_REGION
-            value: {{ .Values.s3region }}
+            value: us-east-1
+          - name: MINIO_BUCKET
+            value: {{ .Values.minio.defaultBuckets }}
           - name: MINIO_ACCESS_KEY
             valueFrom:
               secretKeyRef:
@@ -62,9 +67,12 @@ spec:
                 key: password
           {{- else }}
           - name: MINIO_ENDPOINT
-            value: https://s3.{{ .Values.s3region }}.amazonaws.com 
+            value: https://s3.{{ .Values.s3region }}.amazonaws.com
           - name: MINIO_REGION
             value: {{ .Values.s3region }}
+          - name: MINIO_BUCKET
+            value: {{ .Values.bucketname }}
+          {{- if not .Values.toolchain.iamrole }}
           - name: MINIO_ACCESS_KEY
             valueFrom:
               secretKeyRef:
@@ -76,8 +84,7 @@ spec:
                 key: secretkey
                 name: ssd-storage-secret
           {{- end }}
-          - name: MINIO_BUCKET
-            value: {{ .Values.bucketname }} 
+          {{- end }}
           - name: MINIO_KEY_PREFIX
             value: cloud-inventory
           - name: REVIEW_QUEUE_STALE_AFTER

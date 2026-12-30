@@ -50,7 +50,7 @@ elasticsearchUrl: https://ElasticSearch.ingress.url.com
 ### Update the S3 Bucket REGION in AWS #######################################
 s3region: awsregion
 s3bucketurl: https://s3bucketname.s3.awsregion.amazonaws.com
-bucketname: s3bucketname
+bucketname: s3bucketname # used when minio.enabled is false; must match the bucket in s3bucketurl
 ####################################################
 ## Change this true if user need to enable the AIModel Scan ###################
 ## If it is true AI Shield and DLVS Services will be installed ###############

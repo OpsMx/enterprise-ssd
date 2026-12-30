@@ -27,6 +27,9 @@ spec:
         {{ toYaml .Values.sourcescan.annotations | nindent 8 }}
 {{- end }}
     spec:
+      {{- if and (not .Values.minio.enabled) .Values.toolchain.iamrole }}
+      serviceAccountName: ssd-storage-sa
+      {{- end }}
       containers:
         - name: source-scan
           image: {{ template "sourcescan.image" . }}
@@ -50,7 +53,7 @@ spec:
               secretKeyRef:
                 name: redis-secret
                 key: password
-          # S3 / MinIO access (kubeyaml #1070, #1071). For AWS S3 use iamrole or the ssd-storage-secret keys.
+          # S3 access (kubeyaml #1070, #1071): in-cluster MinIO, or AWS S3 with keys or an IAM role.
           {{- if .Values.minio.enabled }}
           - name: S3_ENDPOINT_URL
             value: "http://{{ .Release.Name }}-minio:9000"
@@ -64,6 +67,23 @@ spec:
               secretKeyRef:
                 key: password
                 name: minio-secret
+          {{- else }}
+          - name: S3_ENDPOINT_URL
+            value: {{ .Values.s3bucketurl }}
+          - name: S3_Region
+            value: {{ .Values.s3region }}
+          {{- if not .Values.toolchain.iamrole }}
+          - name: AWS_ACCESS_KEY_ID
+            valueFrom:
+              secretKeyRef:
+                key: accesskey
+                name: ssd-storage-secret
+          - name: AWS_SECRET_ACCESS_KEY
+            valueFrom:
+              secretKeyRef:
+                key: secretkey
+                name: ssd-storage-secret
+          {{- end }}
           {{- end }}
           - name: OAUTH_BRIDGE_PRIVATE_KEY
             valueFrom:
