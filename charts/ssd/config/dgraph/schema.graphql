@@ -61,11 +61,11 @@ enum ApiKeyStatus {
 type ApiKey
     @withSubscription
     @auth(
-    query:
+    query: 
             { rule: "{$type: {eq: \"internal-account/v1\"}}" },
-    add:
+    add: 
             { rule: "{$type: {eq: \"internal-account/v1\"}}" },
-    update:
+    update: 
             { rule: "{$type: {eq: \"internal-account/v1\"}}" },
     delete:
             { rule: "{$type: {eq: \"internal-account/v1\"}}" },
@@ -497,7 +497,7 @@ type ApplicationDeploymentRisk {
 }
 
 
-type Integrator
+type Integrator 
     @auth(
     query: {
         or: [
@@ -521,7 +521,7 @@ type Integrator
 { rule: "query($groups: [String!]) { queryIntegrator @cascade { organization { teams { applications { roles(filter: {group: {in: $groups}, permission: {in: [admin,integrator_create_delete,integrator_update,integrator_toggle]}}) { __typename }}}}}}"},
     ]},
     delete:{
-        or: [
+        or: [ 
             {rule: "{$type: {eq: \"internal-account/v1\"}}"},
 { rule: "query($groups: [String!]) { queryIntegrator @cascade { organization { roles(filter: {group: {in: $groups}, permission: {in: [admin,integrator_create_delete]}}) { __typename }}}}"},
 { rule: "query($groups: [String!]) { queryIntegrator @cascade { organization { teams { roles(filter: {group: {in: $groups}, permission: {in: [admin,integrator_create_delete]}}) { __typename }}}}}"},
@@ -597,7 +597,7 @@ type IntegratorConfigs
     hbomCloudCmdbIntegrators: [HbomScanConfiguration!] @hasInverse(field: cloudCmdbIntegrators)
 }
 
-type IntegratorKeyValues
+type IntegratorKeyValues 
     @auth(
     query: {
         or: [
@@ -613,7 +613,7 @@ type IntegratorKeyValues
 { rule: "query($groups: [String!]) { queryIntegratorKeyValues @cascade { integratorConfigs { team { roles(filter: {group: {in: $groups}, permission: {in: [admin,integrator_create_delete,integrator_update]}}) { __typename }}}}}"},
         ]
     },
-    #update of the values of the integrator will not work if user has perms of integrator_toggle.
+    #update of the values of the integrator will not work if user has perms of integrator_toggle. 
     #Perm integrator_toggle will only help in changing status i.e. active/disabled or add/remove for a team/app"
     update: {
         or: [
@@ -803,12 +803,12 @@ type RunHistory  {
 
 type PolicyEvaluationData {
     """data Type is gonna help us identify if a DB record is used to evaluate or a json
-   current scope json is for generic policies & vuln policies will attach VulnNode -> pending redis data & other inprogram policies"""
+   current scope json is for generic policies & vuln policies will attach VulnNode -> pending redis data & other inprogram policies"""   
     Id: ID!
     dataType: String! @search(by: [exact])
     rawData: String
     vulnNode: Vulnerability @hasInverse(field: policyEvaluation)
-    enrichedAffectedResources: [EnrichedFinding!] @hasInverse(field: finding)
+    enrichedAffectedResources: [EnrichedFinding!] @hasInverse(field: finding) 
     affects:RunHistory! @hasInverse(field: EvalData)
     checkedResources: Int
     affectedResources: Int
@@ -989,7 +989,7 @@ type ArtifactScanData {
     vulnUnknownCount: Int @search
     vulnNoneCount: Int @search
     vulnTotalCount: Int @search
-    scanFile: [ScanFileResult!]
+    scanFile: [ScanFileResult!] 
     artifactRisk: ArtifactRisk @hasInverse(field: artifactScanResult)
     artifactRunHistory: [RunHistory!] @hasInverse(field: artifactScan)
     artifactTags: [KeyValue!]
@@ -1171,7 +1171,7 @@ type CWE {
     description: String
 }
 
-type Exception implements RBAC
+type Exception implements RBAC 
     @auth(
     query: {
         or: [
@@ -1192,7 +1192,7 @@ type Exception implements RBAC
 { rule: "query($groups: [String!]) { queryException @cascade { affects { affectsTeam { roles(filter: {group: {in: $groups}, permission: {in: [admin,exception_add,exception_update]}}) { __typename }}}}}"},
 { rule: "query($groups: [String!]) { queryException @cascade { affects { affectsOrg { roles(filter: {group: {in: $groups}, permission: {in: [admin,exception_add,exception_update]}}) { __typename }}}}}"},
     ]},
-    delete:{ rule: "{$type: {eq: \"internal-account/v1\"}}" }
+    delete:{ rule: "{$type: {eq: \"internal-account/v1\"}}" }      
     )
 {
     id: ID!
@@ -1203,7 +1203,7 @@ type Exception implements RBAC
     updatedAt: DateTime! @search(by: [hour])
 }
 
-type ExceptionAffects implements RBAC
+type ExceptionAffects implements RBAC 
     @auth(
     query: {
         or: [
@@ -1229,7 +1229,7 @@ type ExceptionAffects implements RBAC
             { rule: "{$type: {eq: \"internal-account/v1\"}}" },
 { rule: "query($groups: [String!]) { queryExceptionAffects @cascade { affectsTeam { roles(filter: {group: {in: $groups}, permission: {in: [admin]}}) { __typename }}}}"},
 { rule: "query($groups: [String!]) { queryExceptionAffects @cascade { affectsOrg { roles(filter: {group: {in: $groups}, permission: {in: [admin]}}) { __typename }}}}"},
-    ]}
+    ]}      
             )
 {
     id: ID!
@@ -1348,7 +1348,7 @@ type ReportSubscriptionAffects implements RBAC
 
 
 interface AbstractResource{
-    id: String! @id
+    id: String! @id 
     organization: Organization! @hasInverse(field: resources)
     cloudAccountName: String! @search(by: [exact])
     cloudProvider: String!  @search(by: [exact])
@@ -1381,10 +1381,10 @@ type CSPMResourceScanGroup implements AbstractResource @auth(
 { rule: "query($groups: [String!]) { queryCSPMResourceScanGroup @cascade { organization { roles(filter: {group: {in: $groups}, permission: {in: [admin]}}) { __typename }}}}"},
     ]},
      delete:
-        { rule: "{$type: {eq: \"internal-account/v1\"}}" },
+        { rule: "{$type: {eq: \"internal-account/v1\"}}" },  
     )
     {
-    id: String! @id
+    id: String! @id 
     resourceId: String  @search(by: [exact, regexp])
     name: String  @search(by: [exact, regexp])
     organization: Organization! @hasInverse(field: resources)
@@ -1418,10 +1418,10 @@ type NetworkResource implements AbstractResource @auth(
 { rule: "query($groups: [String!]) { queryNetworkResource @cascade { organization { roles(filter: {group: {in: $groups}, permission: {in: [admin]}}) { __typename }}}}"},
     ]},
      delete:
-        { rule: "{$type: {eq: \"internal-account/v1\"}}" },
+        { rule: "{$type: {eq: \"internal-account/v1\"}}" },  
     )
     {
-    id: String! @id
+    id: String! @id 
     resourceId: String  @search(by: [exact, regexp])
     name: String  @search(by: [exact, regexp])
     organization: Organization! @hasInverse(field: resources)
@@ -1490,10 +1490,10 @@ type Resource implements AbstractResource @auth(
 { rule: "query($groups: [String!]) { queryResource @cascade { organization { roles(filter: {group: {in: $groups}, permission: {in: [admin]}}) { __typename }}}}"},
     ]},
      delete:
-        { rule: "{$type: {eq: \"internal-account/v1\"}}" },
+        { rule: "{$type: {eq: \"internal-account/v1\"}}" },  
     )
 {
-    id: String! @id
+    id: String! @id 
     resourceId: String  @search(by: [exact, regexp])
     name: String  @search(by: [exact, regexp])
     organization: Organization! @hasInverse(field: resources)
@@ -1508,10 +1508,10 @@ type Resource implements AbstractResource @auth(
     applicationDeployments: [ApplicationDeployment!] @hasInverse(field: utilizedResources)
 }
 
-type EnrichedFinding  {
-    id: String! @id
-    affectedResource: AbstractResource @hasInverse(field: enrichedFindings)
-    finding:  PolicyEvaluationData @hasInverse(field: enrichedAffectedResources)
+type EnrichedFinding  {  
+    id: String! @id        
+    affectedResource: AbstractResource @hasInverse(field: enrichedFindings)        
+    finding:  PolicyEvaluationData @hasInverse(field: enrichedAffectedResources)                            
     affectedAttributes: String  @search(by: [exact, regexp])
     timestamp: DateTime! @search(by: [hour])
     affected: Boolean! @search
@@ -1620,7 +1620,7 @@ type ProjectConfig
     })
 {
     id: ID!
-    organization: String @search(by:[exact,regexp])
+    organization: String @search(by:[exact,regexp]) 
     repository: String @search(by:[exact,regexp])
     branch: [String!] @search(by:[exact,regexp])
     branchPattern: String @search(by: [exact,regexp])
@@ -1854,5 +1854,253 @@ type HbomScanConfiguration
     artifactScan: [ArtifactScanData!] @hasInverse(field: hbomScanConfig)
 }
 
+# ---------------------------------------------------------------------------
+# Archive: old deployments, scans and scan targets that scandata-archival moved out of the types above, so
+# those stay small. Each archive type gets the fields of its live type when the schema is assembled:
+# @opsmxArchiveFields(of=Type) is replaced by them (see archive.go), so a field added to a live type is
+# archived too. An archive type declares only what is its own, and fields it declares replace live ones of
+# the same name; type directives such as @auth are its own too.
+#
+# Links between archive types keep their inverse. Links to shared nodes (artifacts, components, security
+# issues, projects, teams...) are one way: the shared nodes do not list archived records, and a link to a
+# node deleted later dangles, so read them with @cascade. ToolsUsed and ScanFileResult stay live too: only
+# their deployment or scan links them, and nothing requires them to link back.
+# ---------------------------------------------------------------------------
+
+"""
+An ApplicationDeployment moved to the archive, with the records it owned.
+"""
+type ApplicationDeploymentArchive {
+    "the id it had"
+    id: String! @id
+    archivedAt: DateTime!
+    "true until the deployment is deleted from ApplicationDeployment"
+    pending: Boolean! @search
+    platform: String @search
+    serviceUrl: String @search
+    attempt: Int @search
+    artifact: [Artifact!]
+    applicationEnvironment: ApplicationEnvironment
+    deployedAt: DateTime @search(by: [hour])
+    deploymentStage: DeploymentStage! @search(by: [exact])
+    firewall: Boolean! @search
+    deploymentResult: String! @search(by: [exact])
+    source: String!
+    component: String! @search(by: [exact,regexp])
+    deployedBy: String
+    toolsUsed: ToolsUsed
+    deploymentRisk: ApplicationDeploymentRiskArchive @hasInverse(field: applicationDeployment)
+    policyRunHistory: [RunHistoryArchive!] @hasInverse(field: applicationDeployment)
+    deploymentTags: [KeyValue!]
+    utilizedResources: [AbstractResource]
+    isNetworkExploitable: Boolean
+}
+
+"""
+Moved with its deployment: ApplicationDeploymentRisk requires a link to a live deployment.
+"""
+type ApplicationDeploymentRiskArchive {
+    "the id it had in ApplicationDeploymentRisk"
+    originalId: String
+    id: ID!
+    sourceCodeAlertsScore: Int
+    buildAlertsScore: Int
+    artifactAlertsScore: Int
+    deploymentAlertsScore: Int
+    postDeploymentAlertsScore: Int
+    deploymentRiskStatus: RiskStatus @search(by: [exact,regexp])
+    applicationDeployment: ApplicationDeploymentArchive @hasInverse(field: deploymentRisk)
+}
+
+type RunHistoryArchive {
+    "the id it had in RunHistory"
+    originalId: String
+    id: ID!
+    policyId: String! @search(by: [exact])
+    applicationDeployment: ApplicationDeploymentArchive @hasInverse(field: policyRunHistory)
+    artifactScan: ArtifactScanDataArchive @hasInverse(field: artifactRunHistory)
+    PolicyName: String! @search(by: [exact,regexp])
+    Stage: String! @search(by: [exact,regexp])
+    Artifact: String! @search(by: [exact])
+    ArtifactTag: String! @search(by: [exact])
+    ArtifactSha: String! @search(by: [exact,regexp])
+    ArtifactNameTag: String! @search(by: [exact,regexp])
+    DatasourceTool: String! @search(by: [exact,regexp])
+    ToolAccountName: String @search(by: [exact])
+    DeploymentID: String @search(by: [exact,regexp])
+    BuildTool: String @search(by: [exact,regexp])
+    SourceTool: String @search(by: [exact,regexp])
+    ArtifactTool: String @search(by: [exact,regexp])
+    DeployTool: String @search(by: [exact,regexp])
+    SbomTool: String @search(by: [exact,regexp])
+    Namespace: String @search(by: [exact,regexp])
+    Account: String @search(by: [exact,regexp])
+    Cluster: String @search(by: [exact,regexp])
+    Application: String @search(by: [exact,regexp])
+    TeamID: String @search(by: [exact,regexp])
+    CreatedAt: DateTime! @search(by: [hour])
+    UpdatedAt: DateTime! @search(by: [hour])
+    DeployedAt: DateTime! @search(by: [hour])
+    Hash: String
+    diffScan: Boolean! @search
+    Pass: Boolean! @search
+    EvalData: PolicyEvaluationDataArchive @hasInverse(field: affects)
+    FileApi: String
+    AttachedJira: Jira
+    Status: String! @search(by: [exact])
+    exception: ExceptionAffects
+    scheduledPolicy: Boolean! @search
+    policyEnforcements: PolicyEnforcement
+    securityIssue: SecurityIssue
+}
+
+type PolicyEvaluationDataArchive {
+    "the id it had in PolicyEvaluationData"
+    originalId: String
+    Id: ID!
+    dataType: String! @search(by: [exact])
+    rawData: String
+    vulnNode: Vulnerability
+    enrichedAffectedResources: [EnrichedFinding!]
+    affects: RunHistoryArchive @hasInverse(field: EvalData)
+    checkedResources: Int
+    affectedResources: Int
+}
+
+"""
+An ArtifactScanData moved to the archive, with the records it owned and the scan targets pointing at it.
+"""
+type ArtifactScanDataArchive {
+    "the id it had; not unique, as an artifact rescanned under the same id is archived again as another copy"
+    id: String! @search(by: [hash])
+    archivedAt: DateTime!
+    "true until the scan is deleted from ArtifactScanData"
+    pending: Boolean! @search
+    artifactSha: String! @search(by: [exact])
+    artifactNameTag: String! @search(by: [exact,regexp])
+    tool: String! @search(by: [exact])
+    artifactDetails: Artifact
+    lastScannedAt: DateTime
+    createdAt: DateTime @search(by: [hour])
+    vulnSource: String @search(by: [exact])
+    vulnTrackingId: String
+    vulnScanState: String @search(by: [exact])
+    scanState: String @search(by: [exact])
+    directDeps: [Component!]
+    indirectDeps: [Component!]
+    transitiveDeps: [Component!]
+    components: [Component!]
+    vulnCriticalCount: Int @search
+    vulnHighCount: Int @search
+    vulnMediumCount: Int @search
+    vulnLowCount: Int @search
+    vulnInfoCount: Int @search
+    vulnUnknownCount: Int @search
+    vulnNoneCount: Int @search
+    vulnTotalCount: Int @search
+    scanFile: [ScanFileResult!]
+    artifactRisk: ArtifactRiskArchive @hasInverse(field: artifactScanResult)
+    artifactRunHistory: [RunHistoryArchive!] @hasInverse(field: artifactScan)
+    artifactTags: [KeyValue!]
+    team: Team
+    scanTarget: [ScanTargetArchive!] @hasInverse(field: artifactScanData)
+    osComponents: [Component!]
+    libraryComponents: [Component!]
+    binaryComponents: [Component!]
+    hbomScanConfig: HbomScanConfiguration
+}
+
+"""
+Moved with its scan: ArtifactRisk requires a link to a live scan.
+"""
+type ArtifactRiskArchive {
+    "the id it had in ArtifactRisk"
+    originalId: String
+    id: ID!
+    sourceCodeAlertsScore: Int
+    buildAlertsScore: Int
+    artifactAlertsScore: Int
+    deploymentAlertsScore: Int
+    postdeployAlertsScore: Int
+    artifactRiskStatus: RiskStatus @search(by: [exact,regexp])
+    artifactScanResult: ArtifactScanDataArchive @hasInverse(field: artifactRisk)
+}
+
+"""
+A ScanTarget moved to the archive: on its own when its scan stays, else inside its ArtifactScanDataArchive.
+The archive fields are set on one archived on its own only.
+"""
+type ScanTargetArchive
+@auth(
+    query: {
+        or: [
+            { rule: "{$type: {eq: \"internal-account/v1\"}}" },
+{ rule: "query($groups: [String!]) { queryScanTargetArchive @cascade { projects { organization { roles(filter: {group: {in: $groups}, permission: {in: [admin,adhoc_create_delete,adhoc_update,adhoc_trigger_scan,read]}}) { __typename }}}}}"},
+{ rule: "query($groups: [String!]) { queryScanTargetArchive @cascade { projects { team { roles(filter: {group: {in: $groups}, permission: {in: [admin,adhoc_create_delete,adhoc_update,adhoc_trigger_scan,read]}}) { __typename }}}}}"},
+        ]
+    },
+    add: { rule: "{$type: {eq: \"internal-account/v1\"}}" },
+    update: { rule: "{$type: {eq: \"internal-account/v1\"}}" },
+    delete: { rule: "{$type: {eq: \"internal-account/v1\"}}" }
+)
+{
+    "the id it had in ScanTarget"
+    id: String! @id
+    archivedAt: DateTime
+    "true until the scan target is deleted from ScanTarget"
+    pending: Boolean @search
+    "the id of the scan of one archived on its own, which stayed live"
+    artifactScanDataId: String
+    projects: [Project!]
+    organization: String @search(by: [exact,regexp])
+    repository: String @search(by: [exact,regexp])
+    branch: String @search(by: [exact,regexp])
+    artifactName: String @search(by: [exact,regexp])
+    artifactTag: String @search(by: [exact,regexp])
+    artifactSha: String @search(by: [exact,regexp])
+    lastTriggeredBy: String! @search(by: [exact,regexp])
+    lastScannedTime: DateTime! @search(by: [hour])
+    lastAttemptedTime: DateTime! @search(by: [hour])
+    createdAt: DateTime! @search(by: [hour])
+    updatedAt: DateTime! @search(by: [hour])
+    scanResults: [ScanResultArchive!] @hasInverse(field: scanTarget)
+    artifactScanData: ArtifactScanDataArchive @hasInverse(field: scanTarget)
+    error: String @search(by: [exact,regexp])
+    riskStatus: RiskStatus @search(by: [exact,regexp])
+    codePath: String @search(by: [exact,regexp])
+    projectConfig: ProjectConfig
+}
+
+type ScanResultArchive
+@auth(
+    query: {
+        or: [
+            { rule: "{$type: {eq: \"internal-account/v1\"}}" },
+{ rule: "query($groups: [String!]) { queryScanResultArchive @cascade { scanTarget { projects { organization { roles(filter: {group: {in: $groups}, permission: {in: [admin,adhoc_create_delete,adhoc_update,adhoc_trigger_scan,read]}}) { __typename }}}}}}"},
+{ rule: "query($groups: [String!]) { queryScanResultArchive @cascade { scanTarget { projects { team { roles(filter: {group: {in: $groups}, permission: {in: [admin,adhoc_create_delete,adhoc_update,adhoc_trigger_scan,read]}}) { __typename }}}}}}"},
+        ]
+    },
+    add: { rule: "{$type: {eq: \"internal-account/v1\"}}" },
+    update: { rule: "{$type: {eq: \"internal-account/v1\"}}" },
+    delete: { rule: "{$type: {eq: \"internal-account/v1\"}}" }
+)
+{
+    "the id it had in ScanResult"
+    originalId: String
+    id: ID!
+    group: String! @search(by: [exact,regexp])
+    headCommit: String @search(by: [exact])
+    triggerdBy: String! @search(by: [exact,regexp])
+    triggerType: String! @search(by: [exact,regexp])
+    scanType: String! @search(by: [exact])
+    resultFile: String! @search(by: [exact])
+    scanTool: String! @search(by: [exact,regexp])
+    scannedAt: DateTime! @search(by: [hour])
+    scanDuration: DateTime! @search(by: [hour])
+    riskStatus: RiskStatus @search(by: [exact,regexp])
+    scanTarget: ScanTargetArchive @hasInverse(field: scanResults)
+    error: String @search(by: [exact,regexp])
+}
+
 # Dgraph.Allow-Origin "http://localhost:4200"
-# Dgraph.Authorization {"VerificationKey":"","Header":"X-OpsMx-Auth","jwkurl":"http://token-machine:8050/jwk","Namespace":"ssd.opsmx.io","Algo":"","Audience":["ssd.opsmx.io"],"ClosedByDefault":false}
+# Dgraph.Authorization {"VerificationKey":"","Header":"X-OpsMx-Auth","jwkurl":"http://token-machine:8050/jwk","Namespace":"ssd.opsmx.io","Algo":"","Audience":["ssd.opsmx.io"],"ClosedByDefault":false} 
