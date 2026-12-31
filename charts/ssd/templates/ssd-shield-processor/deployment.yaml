@@ -38,10 +38,10 @@ spec:
             value: json
           {{- if .Values.dgraph.HA.enabled }}
           - name: DGRAPH_ENDPOINT
-            value: http://dgraph-alpha-public:8080/graphql
+            value: http://dgraph-alpha-public:8080
           {{- else }}
           - name: DGRAPH_ENDPOINT
-            value: http://dgraph-public:8080/graphql
+            value: http://dgraph-public:8080
           {{- end }}
           - name: DGRAPH_TOKEN_PATH
             value: /var/run/secrets/ssd/token
@@ -50,6 +50,8 @@ spec:
             value: http://{{ .Release.Name }}-minio:9000
           - name: MINIO_REGION
             value: us-east-1
+          - name: MINIO_BUCKET
+            value: {{ .Values.minio.defaultBuckets }}
           - name: MINIO_ACCESS_KEY
             valueFrom:
               secretKeyRef:
@@ -62,9 +64,12 @@ spec:
                 key: password
           {{- else }}
           - name: MINIO_ENDPOINT
-            value: {{ .Values.s3bucketurl }}
+            value: https://s3.{{ .Values.s3region }}.amazonaws.com
           - name: MINIO_REGION
             value: {{ .Values.s3region }}
+          - name: MINIO_BUCKET
+            value: {{ .Values.bucketname }}
+          {{- if not .Values.toolchain.iamrole }}
           - name: MINIO_ACCESS_KEY
             valueFrom:
               secretKeyRef:
@@ -76,8 +81,7 @@ spec:
                 key: secretkey
                 name: ssd-storage-secret
           {{- end }}
-          - name: MINIO_BUCKET
-            value: ssd-temporal
+          {{- end }}
           - name: MINIO_KEY_PREFIX
             value: cloud-inventory
           - name: REVIEW_QUEUE_STALE_AFTER

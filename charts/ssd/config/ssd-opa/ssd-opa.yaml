@@ -22,3 +22,11 @@ redis:
 otelAddr: localhost:4317
 otelInterval: {{ .Values.otel.interval }}
 otelLongInterval: {{ .Values.otel.LongInterval }}
+# Temp Scans Config - default is true
+secretScanForContainers: {{ .Values.ssdopa.secretScanForContainers.enabled }}
+licenseScanForContainers: {{ .Values.ssdopa.licenseScanForContainers.enabled }}
+secretScanForSourceCode: {{ .Values.ssdopa.secretScanForSourceCode.enabled }}
+licenseScanForSourceCode: {{ .Values.ssdopa.licenseScanForSourceCode.enabled }}
+opsmxScorecardScan: {{ .Values.ssdopa.opsmxScorecardScan.enabled }}
+opsmxSastCodeScan: {{ .Values.ssdopa.opsmxSastCodeScan.enabled }}
+cbomScan: {{ .Values.ssdopa.cbomScan.enabled }}

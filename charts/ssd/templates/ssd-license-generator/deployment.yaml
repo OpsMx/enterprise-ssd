@@ -8,6 +8,8 @@ metadata:
 {{ include "ssd.standard-labels" . | indent 4 }}
 spec:
   replicas: {{ .Values.licensegenerator.replicaCount }}
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: ssd

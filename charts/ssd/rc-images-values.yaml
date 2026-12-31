@@ -4,19 +4,19 @@ imageCredentials:
   registry: opsmx11
 aibom:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 aishield:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 artifactscan:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 airemediation:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 cbom:
   image:
@@ -24,7 +24,7 @@ cbom:
 
 checkmarx:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 dlvs:
   image:
@@ -32,15 +32,15 @@ dlvs:
 
 hbom:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 kubescape:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 licensegenerator:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 mobsf:
   image:
@@ -48,64 +48,64 @@ mobsf:
 
 opsmxassistant:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 projectmonitor:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 prismiac:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 pentestgpt:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 shieldgateway:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 shieldprocessor:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 snykmonitor:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 sourcescan:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 supplychainapi:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 supplychainpreprocessor:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 ssdauditservice:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 ssdgate:
   image:
     repository: ssd-gate
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 ssdnotificationservice:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 ssdopa:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 ssdrescheduler:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 tokenmachine:
   image:
@@ -113,28 +113,28 @@ tokenmachine:
 
 toolchain:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 ui:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
   serviceAnnotations:
     awsAnnotationsGo: HERE
 
 aws-poller:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 kubedetector:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 mcpserver:
   image:
-    tag: "2026-11-00"
+    tag: "2026-12-00-rc5"
 
 zap:
   image:
     repository: zap
-    tag: "2026-03-00"
+    tag: "2026-03-01"
 

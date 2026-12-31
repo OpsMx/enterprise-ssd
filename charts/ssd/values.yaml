@@ -50,6 +50,7 @@ elasticsearchUrl: https://ElasticSearch.ingress.url.com
 ### Update the S3 Bucket REGION in AWS #######################################
 s3region: awsregion
 s3bucketurl: https://s3bucketname.s3.awsregion.amazonaws.com
+bucketname: s3bucketname # used when minio.enabled is false; must match the bucket in s3bucketurl
 ####################################################
 ## Change this true if user need to enable the AIModel Scan ###################
 ## If it is true AI Shield and DLVS Services will be installed ###############
@@ -642,6 +643,23 @@ ssdopa:
 
   replicaCount: 1
 
+  # Scans
+  secretScanForContainers: 
+    enabled: true
+  licenseScanForContainers: 
+    enabled: true
+  secretScanForSourceCode: 
+    enabled: true
+  licenseScanForSourceCode: 
+    enabled: true
+  opsmxScorecardScan: 
+    enabled: false
+  opsmxSastCodeScan: 
+    enabled: true
+  cbomScan: 
+    enabled: false
+
+
   annotations: {}
 
   securityContext: {}
@@ -781,9 +799,16 @@ minio:
   enabled: true
   mode: standalone
   image:
-    registry: quay.io
-    repository: opsmxpublic/minio
-    tag: 2025.4.22-debian-12-r1
+    registry: docker.io
+    repository: opsmx11/minio
+    tag: 2026-12-00
+  # This image runs /usr/bin/minio directly (no Bitnami scripts), so the arguments are given here.
+  # The bucket in defaultBuckets is created by the create-bucket initContainer below.
+  args:
+    - server
+    - /bitnami/minio/data
+    - --address=:9000
+    - --console-address=:9001
   clientImage:
     registry: docker.io
     repository: bitnami/minio-client
@@ -795,6 +820,22 @@ minio:
     rootPasswordSecretKey: "password"
     usePasswordFiles: false
   defaultBuckets: "ssd-temporal"
+  # Creates the bucket as a directory on the data volume before MinIO starts (standalone mode, single bucket name).
+  initContainers:
+    - name: create-bucket
+      image: '{{ include "minio.image" . }}'
+      command: ["/usr/bin/mc", "--config-dir", "/tmp/.mc", "mb", "--ignore-existing", "{{ .Values.persistence.mountPath }}/{{ .Values.defaultBuckets }}"]
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities: {drop: ["ALL"]}
+        seccompProfile: {type: RuntimeDefault}
+      volumeMounts:
+        - {name: data, mountPath: '{{ .Values.persistence.mountPath }}'}
+        - {name: empty-dir, mountPath: /tmp, subPath: tmp-dir}
   nodeSelector: {}
   affinity: {}
   tolerations: []
@@ -883,7 +924,7 @@ mobsf:
 zap:
   image:
     repository: zap
-    tag: "2026-03-00"
+    tag: "2026-03-01"
     pullPolicy: IfNotPresent
 
   replicaCount: 1
@@ -942,6 +983,11 @@ hbom:
 
   replicaCount: 1
 
+  # Errata lookup and NLI engine endpoints (kubeyaml #1078). The API keys go in the
+  # Secret hbom-generator-secrets (HBOM_ERRATA_API_KEY, HBOM_NLI_API_KEY).
+  errataUrl: ""
+  nliUrl: "http://ai-guardian-nli-engine.aig.svc.cluster.local:8599"
+
   annotations: {}
 
   probes: {}
@@ -966,6 +1012,23 @@ amicatalog:
     pullPolicy: IfNotPresent
 
   replicaCount: 0
+
+  annotations: {}
+
+  resources: {}
+#################################################################################
+# scandata-archival (OP-26415). Archives old scan data; dryRun only logs what it
+# would archive. Set dryRun to false once the plans look right.
+scandataarchival:
+  image:
+    repository: scandata-archival
+    tag: "latest"
+    pullPolicy: IfNotPresent
+
+  replicaCount: 1 # one pass at a time
+
+  retentionMonths: 6
+  dryRun: true
 
   annotations: {}
 
