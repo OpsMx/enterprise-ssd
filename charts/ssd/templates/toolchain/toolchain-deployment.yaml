@@ -27,9 +27,6 @@ spec:
         {{ toYaml .Values.toolchain.annotations | nindent 8 }}
 {{- end }}
     spec:
-      {{- if and (not .Values.minio.enabled) .Values.toolchain.iamrole }}
-      serviceAccountName: ssd-storage-sa
-      {{- end }}
       initContainers:
       - name: temporalfrontend-check
         image: {{ template "initcontainer.images" . }}

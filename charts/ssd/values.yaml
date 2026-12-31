@@ -643,6 +643,23 @@ ssdopa:
 
   replicaCount: 1
 
+  # Scans
+  secretScanForContainers: 
+    enabled: true
+  licenseScanForContainers: 
+    enabled: true
+  secretScanForSourceCode: 
+    enabled: true
+  licenseScanForSourceCode: 
+    enabled: true
+  opsmxScorecardScan: 
+    enabled: false
+  opsmxSastCodeScan: 
+    enabled: true
+  cbomScan: 
+    enabled: false
+
+
   annotations: {}
 
   securityContext: {}
@@ -786,7 +803,7 @@ minio:
     repository: opsmx11/minio
     tag: 2026-12-00
   # This image runs /usr/bin/minio directly (no Bitnami scripts), so the arguments are given here.
-  # The bucket in defaultBuckets is created by templates/minio-bucket-job.yaml.
+  # The bucket in defaultBuckets is created by the create-bucket initContainer below.
   args:
     - server
     - /bitnami/minio/data
@@ -803,6 +820,22 @@ minio:
     rootPasswordSecretKey: "password"
     usePasswordFiles: false
   defaultBuckets: "ssd-temporal"
+  # Creates the bucket as a directory on the data volume before MinIO starts (standalone mode, single bucket name).
+  initContainers:
+    - name: create-bucket
+      image: '{{ include "minio.image" . }}'
+      command: ["/usr/bin/mc", "--config-dir", "/tmp/.mc", "mb", "--ignore-existing", "{{ .Values.persistence.mountPath }}/{{ .Values.defaultBuckets }}"]
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities: {drop: ["ALL"]}
+        seccompProfile: {type: RuntimeDefault}
+      volumeMounts:
+        - {name: data, mountPath: '{{ .Values.persistence.mountPath }}'}
+        - {name: empty-dir, mountPath: /tmp, subPath: tmp-dir}
   nodeSelector: {}
   affinity: {}
   tolerations: []
